@@ -1,0 +1,42 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercado com deslocamento</title><link rel="stylesheet" href="estilo.css"></head><body><main>
+<p><a href="index.html">← Portfólio</a></p><h1>🛒 Mercado com deslocamento</h1>
+<p>Onde esta lista sai mais barata, contando ida e volta?</p>
+<button id="exemplo">Testar com exemplo</button>
+<div class="cartao"><h2>Sua lista</h2><div id="qtds"></div>
+<p><small>Preço regular do mesmo produto, cotação observada em <b>18/12/2026</b>. Não é preço nem estoque de hoje.</small></p></div>
+<div class="cartao"><h2>Comparar lojas</h2><p><small>Marque duas ou mais unidades e informe o custo de ida e volta de cada uma (ônibus, combustível etc.).</small></p>
+<div id="lojas"></div><button id="calcular">Comparar</button><div id="resultado"></div></div>
+<div class="aviso"><b>Fonte:</b> Portal de Dados Abertos de Curitiba, base Clique Economia, cotações de 18/12/2026, acessada em 25/12/2026. O Portal de Dados Abertos de Curitiba e o órgão ou entidade de onde foram acessados os dados não garantem sua autenticidade, qualidade, integridade e atualidade após terem sido disponibilizados para uso secundário. Loja sem algum item da lista aparece como cesta incompleta e não entra na classificação; faltante nunca é somado como zero.</div>
+<script src="dados.js"></script><script src="logica.js"></script><script>
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+document.getElementById('qtds').innerHTML=MERCADO.produtos.map(p=>
+ `<label>${p.nome} (quantidade)<input type="number" min="0" step="1" value="1" id="q-${p.id}"></label>`).join('');
+document.getElementById('lojas').innerHTML=MERCADO.lojas.map(l=>
+ `<label><input type="checkbox" class="loja" value="${l.id}" style="width:auto"> ${l.rede} — <small>${l.endereco}</small></label>
+  <input type="number" min="0" step="0.10" value="0" id="d-${l.id}" aria-label="Custo ida e volta ${l.rede}">`).join('');
+function calcular(){
+ const q={},d={}; MERCADO.produtos.forEach(p=>q[p.id]=Number(document.getElementById('q-'+p.id).value||0));
+ const sel=[...document.querySelectorAll('.loja:checked')].map(c=>c.value);
+ sel.forEach(id=>d[id]=Number(document.getElementById('d-'+id).value||0));
+ const lojas=MERCADO.lojas.filter(l=>sel.includes(l.id));
+ const r=compararMercado(lojas,q,d); const el=document.getElementById('resultado');
+ if(sel.length<2){el.innerHTML='<p class="aviso">Marque duas ou mais lojas para comparar.</p>';return;}
+ let h='';
+ if(r.completas.length){const v=r.completas[0];
+  h+=`<p class="destaque">Mais barata com deslocamento: <b>${v.loja.rede}</b> — lista ${brl(v.lista)} + ida e volta ${brl(v.desloc)} = <b>${brl(v.total)}</b></p>`;
+  h+='<table><tr><th>Loja</th><th>Lista</th><th>Ida e volta</th><th>Total</th></tr>'+
+   r.completas.map(x=>`<tr><td>${x.loja.rede}<br><small>${x.loja.endereco}</small></td><td>${brl(x.lista)}</td><td>${brl(x.desloc)}</td><td><b>${brl(x.total)}</b></td></tr>`).join('')+'</table>';}
+ if(r.incompletas.length) h+='<p class="aviso">Cesta incompleta, fora da classificação: '+r.incompletas.map(x=>
+   `${x.loja.rede} (sem ${x.faltam.map(id=>MERCADO.produtos.find(p=>p.id===id).nome).join(', ')})`).join('; ')+'</p>';
+ el.innerHTML=h;
+}
+document.getElementById('calcular').onclick=calcular;
+document.getElementById('exemplo').onclick=()=>{
+ document.getElementById('q-111117').value=2;document.getElementById('q-111149').value=1;document.getElementById('q-111162').value=4;
+ const ids=MERCADO.lojas.slice(0,4).map(l=>l.id);
+ document.querySelectorAll('.loja').forEach(c=>c.checked=ids.includes(c.value));
+ ids.forEach((id,i)=>document.getElementById('d-'+id).value=[0,6,12,4][i]);
+ calcular(); document.getElementById('resultado').scrollIntoView({behavior:'smooth'});
+};
+</script></main></body></html>

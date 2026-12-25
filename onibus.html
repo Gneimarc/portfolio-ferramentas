@@ -1,0 +1,32 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Último ônibus — linha 010</title><link rel="stylesheet" href="estilo.css"></head><body><main>
+<p><a href="index.html">← Portfólio</a></p><h1>🚌 Último ônibus</h1>
+<p>Ainda dá tempo de pegar a última saída da linha <b>010 — Interbairros I (Horário)</b> neste ponto?</p>
+<button id="exemplo">Testar com exemplo</button>
+<div class="cartao">
+<label>Ponto<select id="ponto"></select></label>
+<label>Dia<input type="date" id="dia" value="2026-12-14"></label>
+<label>Hora<input type="time" id="hora" value="22:40"></label>
+<button id="calcular">Ver últimas partidas</button><div id="resultado"></div></div>
+<div class="aviso"><b>Amostra datada, não é tempo real.</b> GTFS comunitário de Curitiba, versão 1.0, vigência do feed de 09/12/2026 a 16/12/2026, fixada neste recorte. Só 3 pontos da linha 010 têm horário de partida no arquivo; os demais pontos da linha não trazem horário e ficaram fora. Horários programados podem mudar e o ônibus pode atrasar. Confira a consulta oficial da URBS: <a href="https://www.urbs.curitiba.pr.gov.br/horario-de-onibus">urbs.curitiba.pr.gov.br/horario-de-onibus</a>.</div>
+<script src="dados.js"></script><script src="logica.js"></script><script>
+document.getElementById('ponto').innerHTML=ONIBUS.pontos.map(p=>`<option value="${p.id}">${p.id} — ${p.nome}</option>`).join('');
+function calcular(){
+ const dia=document.getElementById('dia').value, hora=document.getElementById('hora').value;
+ const r=ultimasPartidas(ONIBUS,document.getElementById('ponto').value,dia,hora);
+ const el=document.getElementById('resultado');
+ if(r.erro){el.innerHTML='<p class="aviso">'+r.erro+'</p>';return;}
+ if(!r.todas.length){el.innerHTML='<p class="aviso">Sem partidas programadas neste ponto para o serviço deste dia no recorte.</p>';return;}
+ if(r.jaPassaram){el.innerHTML=`<p class="destaque">Todas as partidas programadas já passaram. A última do dia neste ponto era às <b>${r.todas[r.todas.length-1]}</b>.</p>`;return;}
+ const fmt=m=>m>=60?Math.floor(m/60)+'h'+String(m%60).padStart(2,'0'):m+' min';
+ el.innerHTML='<p class="destaque">Últimas partidas programadas a partir das '+hora+':</p><table><tr><th>Partida</th><th>Tempo restante</th></tr>'+
+  r.ultimas.map(p=>`<tr><td><b>${p.hora}</b></td><td>${fmt(p.restam)}</td></tr>`).join('')+'</table>'+
+  '<p><small>Serviço do dia no feed: '+r.servicos.join(', ')+'. Horário programado, não tempo real.</small></p>';
+}
+document.getElementById('calcular').onclick=calcular;
+document.getElementById('exemplo').onclick=()=>{
+ document.getElementById('ponto').value='121012';document.getElementById('dia').value='2026-12-14';
+ document.getElementById('hora').value='22:40';calcular();
+ document.getElementById('resultado').scrollIntoView({behavior:'smooth'});
+};
+</script></main></body></html>

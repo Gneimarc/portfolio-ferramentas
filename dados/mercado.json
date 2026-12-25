@@ -1,0 +1,159 @@
+{
+ "data": "2026-12-18",
+ "acesso": "2026-12-25",
+ "produtos": [
+  {
+   "id": "111117",
+   "nome": "Arroz polido 1 kg"
+  },
+  {
+   "id": "111149",
+   "nome": "Feijão carioca 1 kg"
+  },
+  {
+   "id": "111162",
+   "nome": "Leite integral 1 L"
+  }
+ ],
+ "lojas": [
+  {
+   "id": "113",
+   "rede": "Angeloni",
+   "endereco": "Alameda Doutor Carlos de Carvalho 2050 - Bigorrilho - Curitiba/PR",
+   "precos": {
+    "111117": 3.99,
+    "111149": 10.79,
+    "111162": 4.29
+   }
+  },
+  {
+   "id": "159",
+   "rede": "Armazem da Maria",
+   "endereco": "Rodovia BR-116 - Tarumã - Curitiba/PR",
+   "precos": {
+    "111117": 5.39,
+    "111149": 7.99,
+    "111162": 4.69
+   }
+  },
+  {
+   "id": "",
+   "rede": "Bom Gosto",
+   "endereco": "Avenida Alcir Martins Bastos 483 - Fazendinha - Curitiba/PR",
+   "precos": {
+    "111117": 4.98,
+    "111149": 8.48,
+    "111162": 4.95
+   }
+  },
+  {
+   "id": "94",
+   "rede": "Condor",
+   "endereco": "Rua Amaury Lange Silvério 1130 - Pilarzinho - Curitiba/PR",
+   "precos": {
+    "111117": 4.98,
+    "111149": 7.99,
+    "111162": 5.69
+   }
+  },
+  {
+   "id": "90",
+   "rede": "Festval",
+   "endereco": "Rua Mateus Leme, 4556 - Novo Mundo - Curitiba/PR",
+   "precos": {
+    "111117": 5.49,
+    "111149": 8.98,
+    "111162": 5.49
+   }
+  },
+  {
+   "id": "2",
+   "rede": "Fuchspan",
+   "endereco": "Rua Eduardo Pinto da Rocha 2836 - Sítio Cercado - Curitiba/PR",
+   "precos": {
+    "111117": 5.49,
+    "111149": 7.59,
+    "111162": 7.76
+   }
+  },
+  {
+   "id": "41",
+   "rede": "Michel",
+   "endereco": "Rua Padre José Lopacinski 740 - Cidade Industrial - Curitiba/PR",
+   "precos": {
+    "111117": 6.99,
+    "111149": 8.99,
+    "111162": 4.99
+   }
+  },
+  {
+   "id": "78",
+   "rede": "Rio verde",
+   "endereco": "R. José de Oliveira Franco, 2629 - Curitiba/PR",
+   "precos": {
+    "111117": 4.99,
+    "111149": 9.49,
+    "111162": 4.75
+   }
+  },
+  {
+   "id": "124",
+   "rede": "Super Boni",
+   "endereco": "Rua Eduardo Pinto da Rocha, 469 - Alto Boqueirão - Curitiba/PR",
+   "precos": {
+    "111117": 5.45,
+    "111149": 7.85,
+    "111162": 4.89
+   }
+  },
+  {
+   "id": "80",
+   "rede": "Super Boni",
+   "endereco": "Rua Alberico Flores Bueno 886 - Bairro Alto - Curitiba/PR",
+   "precos": {
+    "111117": 5.49,
+    "111149": 7.49,
+    "111162": 4.89
+   }
+  },
+  {
+   "id": "115",
+   "rede": "Super Muffato",
+   "endereco": "Rua Martim Afonso 2162 - Bigorrilho - Curitiba/PR",
+   "precos": {
+    "111149": 8.99,
+    "111162": 4.99
+   }
+  },
+  {
+   "id": "130",
+   "rede": "Tissi",
+   "endereco": "Rua Eduardo Sprada, 5105 - Curitiba/PR",
+   "precos": {
+    "111162": 6.97,
+    "111117": 8.98,
+    "111149": 11.99
+   }
+  },
+  {
+   "id": "70",
+   "rede": "Tok Super",
+   "endereco": "Rua Delegado Leopoldo Belczak 1473 - Capão da Imbuia - Curitiba/PR",
+   "precos": {
+    "111117": 5.49,
+    "111149": 8.49,
+    "111162": 4.99
+   }
+  },
+  {
+   "id": "111",
+   "rede": "Zamprogna",
+   "endereco": "Rua General Potiguara 2895 - Novo Mundo - Curitiba/PR",
+   "precos": {
+    "111117": 5.99,
+    "111149": 7.99,
+    "111162": 4.89
+   }
+  }
+ ]
+}
